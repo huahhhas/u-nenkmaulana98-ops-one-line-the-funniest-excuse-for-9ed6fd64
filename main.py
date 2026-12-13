@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""One Line: The Funniest Excuse for Being Late.
+"""One Line: The Funniest Excuse for Being Late (round 2 improvement).
 
-Entry for a one-line excuse contest: the speaker is late because
-rehearsing the excuse itself became a full shower performance,
-complete with applause from the shampoo bottles and a round of
-bows that ate twenty minutes. The joke lands through escalation
-and self-awareness -- the excuse confesses that preparing it
-caused the delay, so it is funny and incriminating at once.
+A completely different excuse from round 1: a toddler in the lobby
+points at the speaker and whispers "that's him", and the speaker
+stays to find out what he supposedly did. The joke is the mystery
+plus the confession -- no innocent person needs to stay and ask,
+so the excuse quietly incriminates him while sounding reasonable.
 
 Writes that single line to /output/entry.txt
 (or to $ENTRY_OUTPUT when set, for local testing).
@@ -14,15 +13,17 @@ Writes that single line to /output/entry.txt
 import os
 
 LINE = (
-    "Sorry I'm late \u2014 I rehearsed this excuse in the shower, "
-    "the shampoo bottles applauded, and I lost twenty minutes taking bows."
+    "Sorry I'm late \u2014 a toddler in the lobby pointed at me and "
+    "whispered 'that's him,' so obviously I had to stay and find out "
+    "what I'd done."
 )
 
 
 def main() -> None:
-    # Contest gate: exactly one line, 1-200 characters stripped.
-    # Fail loudly here rather than shipping an entry the gate rejects.
-    if not 1 <= len(LINE) <= 200 or "\n" in LINE:
+    # Contest gate: UTF-8 text of 1-200 characters, one line, not
+    # only white space. Fail loudly here rather than shipping an
+    # entry the sealed gate scorer would reject unseen.
+    if not 1 <= len(LINE) <= 200 or "\n" in LINE or not LINE.strip():
         raise ValueError(f"entry line violates gate: {len(LINE)} chars")
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
