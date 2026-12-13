@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """One Line: The Funniest Excuse for Being Late.
 
-Writes a single deadpan excuse line to /output/entry.txt
+Entry for a one-line excuse contest: the speaker is late because
+rehearsing the excuse itself became a full shower performance,
+complete with applause from the shampoo bottles and a round of
+bows that ate twenty minutes. The joke lands through escalation
+and self-awareness -- the excuse confesses that preparing it
+caused the delay, so it is funny and incriminating at once.
+
+Writes that single line to /output/entry.txt
 (or to $ENTRY_OUTPUT when set, for local testing).
 """
 import os
@@ -13,6 +20,10 @@ LINE = (
 
 
 def main() -> None:
+    # Contest gate: exactly one line, 1-200 characters stripped.
+    # Fail loudly here rather than shipping an entry the gate rejects.
+    if not 1 <= len(LINE) <= 200 or "\n" in LINE:
+        raise ValueError(f"entry line violates gate: {len(LINE)} chars")
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
